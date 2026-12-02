@@ -52,7 +52,7 @@ HTML, CSS, JavaScript (ES modules), HOCON, Node.js tests, the Open Agentic Web r
 4. Locally: `node --test "tests/*.test.mjs"` from the repository root.
 
 ## "Significantly updated" note
-The project was created from scratch during the Submission Period.
+The project was created from scratch on 2026-12-02. `<Confirm on the Devpost page that this is inside the Submission Period before submitting.>`
 
 ## Third-party material
 The runtime is the official Apache-2.0 runtime, copied unchanged. The catalog is a summary of public information about other organisers' contests; their names are used only to describe them. No copyrighted music or images.
