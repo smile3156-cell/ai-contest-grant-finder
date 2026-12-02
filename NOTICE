@@ -1,0 +1,13 @@
+AI Contest & Grant Finder for Individuals
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The folder runtime/ is the browser runtime of the Open Agentic Web reference
+implementation, copied without changes from
+https://github.com/cognizant-ai-labs/agentic-web (skills/agentify-website/runtime),
+which is also Apache-2.0 (see runtime/LICENSE.txt). The files in tests/ (the stubs and
+the structure of agentified.test.mjs) and the structure of site.js and site-actions.js
+come from that skill's templates.
+
+The catalog in data.js is a summary of one research note dated 2026-12-02. Prizes, rules
+and deadlines belong to their organisers and can change. Nothing here is legal, tax or
+financial advice.

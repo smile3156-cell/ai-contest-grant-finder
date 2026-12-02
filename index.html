@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A bilingual (English / Traditional Chinese) finder for AI contests, grants and bounties that one person can enter, with deadlines in Taipei time and a label for how well each fact was checked. It has an assistant that brings its own LLM key.">
+    <title>AI Contest &amp; Grant Finder for Individuals · 個人可報的 AI 競賽與補助</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="#">AI Contest &amp; Grant Finder</a>
+      <nav aria-label="Main navigation">
+        <a id="nav-results" href="#finder">Finder</a>
+        <a id="nav-shortlist" href="#shortlist">Shortlist</a>
+        <a id="nav-assistant" href="#assistant">Assistant</a>
+      </nav>
+      <div class="lang" role="group" aria-label="Language">
+        <button id="lang-en" type="button" aria-pressed="true">English</button>
+        <button id="lang-zh" type="button" aria-pressed="false">繁體中文</button>
+      </div>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="site-title">
+        <h1 id="site-title">AI contests and grants a single person can enter</h1>
+        <p id="site-lead">Online contests, grants, bounties and AI data jobs, checked for one person living in Taiwan with no budget. Deadlines are in Taipei time.</p>
+        <p id="data-note" class="note">Data from one research note dated 2026-12-02. Check the organiser's page before you act. Nothing here promises a prize.</p>
+        <noscript>Please enable JavaScript to use the finder.</noscript>
+      </section>
+
+      <section id="finder" aria-labelledby="finder-heading">
+        <h2 id="finder-heading">Find an opportunity</h2>
+        <form id="filters" class="filters" aria-describedby="filters-help">
+          <p id="filters-help" class="note">The filters narrow the list below. By default the list hides what a solo person in Taiwan cannot do, or that has closed.</p>
+          <div class="field">
+            <label id="label-query" for="filter-query">Search</label>
+            <input id="filter-query" name="query" type="search" maxlength="80" autocomplete="off">
+          </div>
+          <div class="field">
+            <label id="label-kind" for="filter-kind">Kind</label>
+            <select id="filter-kind" name="kind"></select>
+          </div>
+          <div class="field">
+            <label id="label-online" for="filter-online">Online</label>
+            <select id="filter-online" name="online"></select>
+          </div>
+          <div class="field">
+            <label id="label-effort" for="filter-effort">Effort at most</label>
+            <select id="filter-effort" name="effort"></select>
+          </div>
+          <div class="field">
+            <label id="label-verification" for="filter-verification">Checked against</label>
+            <select id="filter-verification" name="verification"></select>
+          </div>
+          <div class="field check">
+            <input id="filter-feasible" name="feasibleOnly" type="checkbox" checked>
+            <label id="label-feasible" for="filter-feasible">Only what I could still do alone</label>
+          </div>
+          <button id="filters-reset" type="button">Reset filters</button>
+        </form>
+        <p id="result-count" role="status" aria-live="polite"></p>
+        <ol id="results" class="results"></ol>
+      </section>
+
+      <section id="shortlist" class="shortlist" aria-labelledby="shortlist-heading">
+        <h2 id="shortlist-heading">Your shortlist</h2>
+        <p id="shortlist-empty">Nothing saved yet. Use "Save" on a card. The shortlist lives only in this tab.</p>
+        <ul id="shortlist-items" class="shortlist-items"></ul>
+        <button id="clear-shortlist" type="button">Clear shortlist</button>
+        <p id="shortlist-status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section id="legend" class="legend" aria-labelledby="legend-heading">
+        <h2 id="legend-heading">How to read the labels</h2>
+        <ul>
+          <li id="legend-official"></li>
+          <li id="legend-secondary"></li>
+          <li id="legend-blocker"></li>
+          <li id="legend-effort"></li>
+        </ul>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask the finder</h2>
+        <p id="assistant-intro">The assistant can look through the list, change the filters, save items to your shortlist and explain what each fact rests on. It cannot register you anywhere, send anything or promise a win.</p>
+        <p id="assistant-privacy" class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You pay that provider with your own key; this site has none. You confirm anything that cannot be undone before it happens.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <p id="footer-text">Open source under Apache-2.0. Built for the Open Agentic Web Challenge. Not legal, tax or financial advice.</p>
+    </footer>
+  </body>
+</html>

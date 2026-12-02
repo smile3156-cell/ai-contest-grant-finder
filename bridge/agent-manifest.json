@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "contest_finder"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

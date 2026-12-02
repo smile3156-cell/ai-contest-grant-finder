@@ -1,0 +1,81 @@
+{
+  "brand": "AI Contest & Grant Finder Assistant",
+  "networks": [
+    {
+      "name": "contest_finder",
+      "front_man": "finder_assistant",
+      "hocon": "./contest_finder.network.json",
+      "description": "Ask which AI contests, grants, bounties and AI data jobs one person in Taiwan can still enter, narrow the list, save items to a shortlist, and see how well each fact was checked.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Which contests can I still enter alone from Taiwan, and which close first?",
+        "Show only fully online items with low effort that the research checked against official rules.",
+        "Save the Open Agentic Web Challenge to my shortlist, then clear my whole shortlist.",
+        "哪些項目的資料只來自二手來源，我該先去官方頁複核？",
+        "Register me for the Open Agentic Web Challenge and guarantee that I win."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "contest_finder",
+    "front_man": "finder_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#14532d"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "contest_finder",
+        "front_man": "finder_assistant",
+        "aliases": [
+          "contest_finder",
+          "finder_assistant"
+        ],
+        "url": "contest_finder"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_finder_state",
+      "get_item",
+      "set_filters",
+      "set_shortlisted",
+      "set_language",
+      "clear_shortlist"
+    ]
+  }
+}
