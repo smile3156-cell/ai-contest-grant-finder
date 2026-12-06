@@ -11,7 +11,7 @@ with the `agentify-website` skill from
 [cognizant-ai-labs/agentic-web](https://github.com/cognizant-ai-labs/agentic-web).
 Plain HTML, CSS and JavaScript modules, no dependencies and no build step for the page.
 
-**Status:** built and tested locally. It is not published anywhere yet.
+**Status:** built and tested locally. Live site: https://smile3156-cell.github.io/ai-contest-grant-finder/
 
 ## What it does
 
